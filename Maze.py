@@ -31,6 +31,7 @@ class Maze():
         for i in range(self.__num_cols):
             for j in range(self.__num_rows):
                 self.__draw_cell(i,j)
+        self.__reset_cells_visited()
 
 
     def __create_cells(self):
@@ -104,3 +105,8 @@ class Maze():
                 self.__cells[i][j].has_bottom_wall = False
                 self.__cells[i][j+1].has_top_wall = False
             self.__break_walls_r(next_posi[0], next_posi[1])
+
+    def __reset_cells_visited(self):
+        for i in range(self.__num_cols):
+            for j in range(self.__num_rows):
+                self.__cells[i][j].visited = False
